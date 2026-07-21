@@ -22,17 +22,18 @@ test("server-renders the MUSE / 24 gallery experience", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>MUSE \/ 24 — Contemporary Art Gallery<\/title>/i);
-  assert.match(html, /Look/i);
-  assert.match(html, /again\./i);
-  assert.match(html, /Things/i);
-  assert.match(html, /corner\./i);
-  assert.match(html, /A closer/i);
-  assert.match(html, /look\./i);
-  assert.match(html, /Come/i);
-  assert.match(html, /yourself\./i);
-  assert.match(html, /MUSE \/ 24 is a home for artists/i);
+  assert.match(html, /Make/i);
+  assert.match(html, /room/i);
+  assert.match(html, /Selected/i);
+  assert.match(html, /works/i);
+  assert.match(html, /Slow/i);
+  assert.match(html, /down\./i);
+  assert.match(html, /Art, in the/i);
+  assert.match(html, /present tense\./i);
   assert.match(html, /A Room for Blue/i);
-  assert.match(html, /aria-label="Page sections"/i);
+  assert.match(html, /class="hover-work-row"/i);
+  assert.match(html, /href="\/archive\/a-room-for-blue"/i);
+  assert.match(html, /id="works"/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview/i);
 });
 
@@ -42,11 +43,10 @@ test("keeps gallery interactions in the page source", async () => {
     "utf8",
   );
 
-  assert.match(page, /setMenuOpen/);
-  assert.match(page, /setActiveFilter/);
-  assert.match(page, /setSelectedWork/);
-  assert.match(page, /scrollIntoView/);
-  assert.match(page, /window\.open/);
+  assert.match(page, /hover-work-row/);
+  assert.match(page, /work-preview/);
+  assert.match(page, /href=\{`\/archive\/\$\{work\.slug\}`\}/);
+  assert.match(page, /mailto:hello@muse24\.art/);
 });
 
 test("renders the connected gallery routes", async () => {
