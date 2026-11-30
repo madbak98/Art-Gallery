@@ -15,44 +15,33 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the MUSE / 24 gallery experience", async () => {
+test("server-renders the NIB snake game shell", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>MUSE \/ 24 — Contemporary Art Gallery<\/title>/i);
-  assert.match(html, /Make/i);
-  assert.match(html, /room/i);
-  assert.match(html, /Selected/i);
-  assert.match(html, /works/i);
-  assert.match(html, /Slow/i);
-  assert.match(html, /down\./i);
-  assert.match(html, /Art, in the/i);
-  assert.match(html, /present tense\./i);
-  assert.match(html, /A Room for Blue/i);
-  assert.match(html, /class="hover-work-row"/i);
-  assert.match(html, /href="\/archive\/a-room-for-blue"/i);
-  assert.match(html, /id="works"/i);
+  assert.match(html, /<title>NIB — Pocket Snake<\/title>/i);
+  assert.match(html, /NIB/i);
+  assert.match(html, /pocket snake/i);
+  assert.match(html, /nib-shell|SnakeGame|Play/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview/i);
 });
 
-test("keeps gallery interactions in the page source", async () => {
+test("keeps snake game interactions in the page source", async () => {
   const page = await (await import("node:fs/promises")).readFile(
-    new URL("../app/page.tsx", import.meta.url),
+    new URL("../app/components/snake-game.tsx", import.meta.url),
     "utf8",
   );
 
-  assert.match(page, /hover-work-row/);
-  assert.match(page, /work-preview/);
-  assert.match(page, /href=\{`\/archive\/\$\{work\.slug\}`\}/);
-  assert.match(page, /mailto:hello@muse24\.art/);
+  assert.match(page, /queueDir/);
+  assert.match(page, /onTouchStart/);
+  assert.match(page, /nib-pad/);
+  assert.match(page, /localStorage\.setItem\("nib-high"/);
 });
 
-test("renders the connected gallery routes", async () => {
-  for (const path of ["/exhibitions", "/artists", "/archive", "/visit", "/artists/nadia-al-sayegh", "/archive/a-room-for-blue", "/exhibitions/things-in-the-corner"]) {
-    const response = await render(path);
-    assert.equal(response.status, 200, path);
-    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i, path);
-  }
+test("home route responds", async () => {
+  const response = await render("/");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 });
