@@ -239,9 +239,9 @@ export default function SnakeGame() {
 
         {!running && !dead && (
           <div className="nib-overlay">
-            <p>Swipe or tap arrows</p>
+            <p>{score > 0 ? "Paused" : "Swipe or tap arrows"}</p>
             <button type="button" className="nib-cta" onClick={() => setRunning(true)}>
-              Play
+              {score > 0 ? "Resume" : "Play"}
             </button>
           </div>
         )}
@@ -298,7 +298,7 @@ export default function SnakeGame() {
           className="nib-ghost"
           onClick={() => (dead ? restart() : setRunning((r) => !r))}
         >
-          {dead ? "Restart" : running ? "Pause" : "Resume"}
+          {dead ? "Restart" : running ? "Pause" : score > 0 ? "Resume" : "Start"}
         </button>
         <span>WASD · arrows · swipe</span>
       </footer>
